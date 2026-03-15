@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paw Haven | Pets & Animals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">Paw Haven</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#pets">Pets</a>
+        <a href="#pet-food">Pet Food</a>
+        <a href="#accessories">Accessories</a>
+        <a href="#care-tips">Care Tips</a>
+        <a href="#adoption">Adopt</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-wrapper search-dropdown-wrapper">
+          <input type="search" placeholder="Search pets & products..." class="search-input" id="search-input" aria-label="Search" autocomplete="off">
+          <button type="button" class="search-btn" aria-label="Search">🔍</button>
+          <div class="search-results" id="search-results" aria-live="polite"></div>
+        </div>
+        <a href="#" class="cart-icon" id="cart-trigger" aria-label="Cart">
+          <span class="cart-badge" id="cart-badge">0</span>
+          🛒
+        </a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="mobile-nav-links">
+        <a href="#pets">Pets</a>
+        <a href="#pet-food">Pet Food</a>
+        <a href="#accessories">Accessories</a>
+        <a href="#care-tips">Care Tips</a>
+        <a href="#adoption">Adopt</a>
+      </nav>
+      <div class="mobile-search">
+        <input type="search" placeholder="Search..." id="mobile-search-input" aria-label="Search" autocomplete="off">
+        <div class="search-results search-results-mobile" id="mobile-search-results"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Where Every Pet Finds a Home</h1>
+        <p class="hero-subtitle">Discover adorable companions, premium food, and everything your furry friend needs.</p>
+        <a href="#pets" class="cta-btn">Explore Pets</a>
+      </div>
+      <div class="hero-paw-decoration" aria-hidden="true">🐾</div>
+    </section>
+
+    <!-- Pets Section -->
+    <section class="section pets-section" id="pets">
+      <div class="container">
+        <h2 class="section-title">Meet Our Pets</h2>
+        <p class="section-subtitle">Browse by category and find your perfect companion</p>
+        <div class="pet-cards">
+          <article class="pet-card" data-animate>
+            <div class="pet-card-image dogs"></div>
+            <div class="pet-card-content">
+              <h3>Dogs</h3>
+              <p>Loyal friends from playful pups to gentle giants</p>
+              <a href="#" class="card-link">View Dogs →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate>
+            <div class="pet-card-image cats"></div>
+            <div class="pet-card-content">
+              <h3>Cats</h3>
+              <p>Independent and affectionate feline companions</p>
+              <a href="#" class="card-link">View Cats →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate>
+            <div class="pet-card-image birds"></div>
+            <div class="pet-card-content">
+              <h3>Birds</h3>
+              <p>Colorful parrots, canaries, and more</p>
+              <a href="#" class="card-link">View Birds →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate>
+            <div class="pet-card-image fish"></div>
+            <div class="pet-card-content">
+              <h3>Fish</h3>
+              <p>Peaceful aquariums for every space</p>
+              <a href="#" class="card-link">View Fish →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate>
+            <div class="pet-card-image rabbits"></div>
+            <div class="pet-card-content">
+              <h3>Rabbits</h3>
+              <p>Soft, social bunnies for the family</p>
+              <a href="#" class="card-link">View Rabbits →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pet Food Section -->
+    <section class="section pet-food-section" id="pet-food">
+      <div class="container">
+        <h2 class="section-title">Pet Food & Nutrition</h2>
+        <p class="section-subtitle">Quality nutrition for every animal, from trusted brands</p>
+        <div class="food-tabs">
+          <button class="tab-btn active" data-tab="by-animal">By Animal</button>
+          <button class="tab-btn" data-tab="brands">Brands</button>
+          <button class="tab-btn" data-tab="nutrition">Nutrition</button>
+        </div>
+        <div class="food-content">
+          <div class="tab-panel active" id="by-animal">
+            <div class="food-grid" id="food-grid-by-animal">
+              <div class="food-card product-card" data-animate data-product-id="dog-food" data-name="Premium Dog Food" data-price="34.99" data-category="food" data-keywords="dog food puppy adult">
+                <span class="food-emoji">🐕</span>
+                <span class="product-name">Premium Dog Food</span>
+                <span class="product-price">$34.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="cat-food" data-name="Grain-Free Cat Food" data-price="28.99" data-category="food" data-keywords="cat food kitten">
+                <span class="food-emoji">🐈</span>
+                <span class="product-name">Grain-Free Cat Food</span>
+                <span class="product-price">$28.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="bird-food" data-name="Bird Seed & Pellets" data-price="14.99" data-category="food" data-keywords="bird seed pellets">
+                <span class="food-emoji">🐦</span>
+                <span class="product-name">Bird Seed & Pellets</span>
+                <span class="product-price">$14.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="fish-food" data-name="Tropical Fish Flakes" data-price="9.99" data-category="food" data-keywords="fish food flakes aquarium">
+                <span class="food-emoji">🐟</span>
+                <span class="product-name">Tropical Fish Flakes</span>
+                <span class="product-price">$9.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="rabbit-food" data-name="Rabbit Pellets" data-price="18.99" data-category="food" data-keywords="rabbit pellets hay">
+                <span class="food-emoji">🐰</span>
+                <span class="product-name">Rabbit Pellets</span>
+                <span class="product-price">$18.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="brands">
+            <div class="brand-grid" id="brand-grid">
+              <div class="brand-card product-card" data-animate data-product-id="royal-canin" data-name="Royal Canin Adult" data-price="52.99" data-category="food" data-keywords="royal canin dog cat">
+                <span class="product-name">Royal Canin Adult</span>
+                <span class="product-price">$52.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="hills" data-name="Hill's Science Diet" data-price="48.99" data-category="food" data-keywords="hills science diet">
+                <span class="product-name">Hill's Science Diet</span>
+                <span class="product-price">$48.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="purina" data-name="Purina Pro Plan" data-price="44.99" data-category="food" data-keywords="purina pro plan">
+                <span class="product-name">Purina Pro Plan</span>
+                <span class="product-price">$44.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="blue-buffalo" data-name="Blue Buffalo" data-price="39.99" data-category="food" data-keywords="blue buffalo">
+                <span class="product-name">Blue Buffalo</span>
+                <span class="product-price">$39.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="orijen" data-name="Orijen Original" data-price="59.99" data-category="food" data-keywords="orijen dog cat">
+                <span class="product-name">Orijen Original</span>
+                <span class="product-price">$59.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="nutrition">
+            <div class="nutrition-cards">
+              <div class="nutrition-card" data-animate>
+                <h4>Protein-Rich</h4>
+                <p>High-quality proteins for muscle and energy</p>
+              </div>
+              <div class="nutrition-card" data-animate>
+                <h4>Grain-Free</h4>
+                <p>Options for sensitive stomachs</p>
+              </div>
+              <div class="nutrition-card" data-animate>
+                <h4>Life Stage</h4>
+                <p>Puppy, adult, senior formulas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section class="section accessories-section" id="accessories">
+      <div class="container">
+        <h2 class="section-title">Accessories & Supplies</h2>
+        <p class="section-subtitle">Everything you need to keep your pet happy and healthy</p>
+        <div class="accessories-grid">
+          <div class="accessory-card product-card" data-animate data-product-id="pet-bed" data-name="Cozy Pet Bed" data-price="42.99" data-category="accessories" data-keywords="bed housing crate cozy">
+            <div class="accessory-icon">🛏️</div>
+            <h3>Cozy Pet Bed</h3>
+            <p>Cozy beds, crates, and habitats</p>
+            <span class="product-price">$42.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="chew-toys" data-name="Chew Toys Set" data-price="16.99" data-category="accessories" data-keywords="toys chew interactive">
+            <div class="accessory-icon">🎾</div>
+            <h3>Chew Toys Set</h3>
+            <p>Interactive and chew toys</p>
+            <span class="product-price">$16.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="collar-leash" data-name="Collar & Leash Set" data-price="24.99" data-category="accessories" data-keywords="collar leash walking">
+            <div class="accessory-icon">🦮</div>
+            <h3>Collar & Leash Set</h3>
+            <p>Safe, stylish walking gear</p>
+            <span class="product-price">$24.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="grooming-kit" data-name="Grooming Kit" data-price="29.99" data-category="accessories" data-keywords="grooming shampoo brush nail">
+            <div class="accessory-icon">🧴</div>
+            <h3>Grooming Kit</h3>
+            <p>Shampoos, brushes, nail clippers</p>
+            <span class="product-price">$29.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="bowl-set" data-name="Stainless Bowl Set" data-price="19.99" data-category="accessories" data-keywords="bowls feeder food water">
+            <div class="accessory-icon">🥣</div>
+            <h3>Stainless Bowl Set</h3>
+            <p>Food and water solutions</p>
+            <span class="product-price">$19.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pet Care Tips Section -->
+    <section class="section care-tips-section" id="care-tips">
+      <div class="container">
+        <h2 class="section-title">Pet Care Tips</h2>
+        <p class="section-subtitle">Expert advice to keep your pets thriving</p>
+        <div class="tips-grid">
+          <article class="tip-card" data-animate>
+            <div class="tip-number">01</div>
+            <h3>Regular Vet Visits</h3>
+            <p>Annual check-ups and vaccinations are essential for a long, healthy life.</p>
+          </article>
+          <article class="tip-card" data-animate>
+            <div class="tip-number">02</div>
+            <h3>Balanced Diet</h3>
+            <p>Feed age-appropriate, portion-controlled meals with fresh water always available.</p>
+          </article>
+          <article class="tip-card" data-animate>
+            <div class="tip-number">03</div>
+            <h3>Exercise & Play</h3>
+            <p>Daily activity keeps pets physically fit and mentally stimulated.</p>
+          </article>
+          <article class="tip-card" data-animate>
+            <div class="tip-number">04</div>
+            <h3>Grooming & Hygiene</h3>
+            <p>Regular brushing, nail trims, and dental care prevent health issues.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adoption Section -->
+    <section class="section adoption-section" id="adoption">
+      <div class="container">
+        <div class="adoption-content">
+          <div class="adoption-text" data-animate>
+            <h2 class="section-title">Find Your Forever Friend</h2>
+            <p>Thousands of pets are waiting for a loving home. Browse adoptable animals near you and give a second chance to a deserving companion.</p>
+            <a href="#" class="cta-btn cta-outline">Browse Adoptable Pets</a>
+          </div>
+          <div class="adoption-visual" data-animate>
+            <div class="adoption-card-preview">
+              <span class="preview-emoji">🐕</span>
+              <p>Ready to adopt?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">🐾</span>
+            <span class="logo-text">Paw Haven</span>
+          </a>
+          <p>Your trusted destination for pets, supplies, and care.</p>
+        </div>
+        <div class="footer-newsletter">
+          <h3>Stay Updated</h3>
+          <p>Get tips, offers, and pet stories in your inbox.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Paw Haven. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-drawer-header">
+      <h2>Your Cart <span class="cart-count" id="cart-drawer-count">0</span> items</h2>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-drawer-body">
+      <ul class="cart-items" id="cart-items"></ul>
+      <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+      <div class="cart-drawer-footer" id="cart-footer">
+        <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+        <button type="button" class="cta-btn cart-checkout" id="cart-checkout">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

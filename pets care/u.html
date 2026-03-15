@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paw Haven | Pets & Animals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --terracotta: #c45c3e;
+      --terracotta-dark: #a34a32;
+      --cream: #f5ede4;
+      --cream-dark: #e8dfd4;
+      --caramel: #8b5a2b;
+      --caramel-light: #a67c52;
+      --peach: #e8a87c;
+      --peach-light: #f0c9a8;
+      --sage: #7d9d7a;
+      --sage-dark: #5c7a59;
+      --bark: #4a3728;
+      --white: #fff;
+      --shadow: rgba(74, 55, 40, 0.12);
+      --shadow-strong: rgba(74, 55, 40, 0.2);
+      --font-heading: 'DM Serif Display', Georgia, serif;
+      --font-body: 'Nunito', sans-serif;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.3s ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-body);background:var(--cream);color:var(--bark);line-height:1.6;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    img{max-width:100%;height:auto;display:block;}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+    .navbar{position:sticky;top:0;z-index:100;background:var(--white);box-shadow:0 2px 20px var(--shadow);transition:box-shadow var(--transition);}
+    .navbar.scrolled{box-shadow:0 4px 24px var(--shadow-strong);}
+    .nav-container{max-width:1200px;margin:0 auto;padding:0.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
+    .logo{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-heading);font-size:1.5rem;color:var(--terracotta);}
+    .logo-icon{font-size:1.75rem;}
+    .nav-links{display:flex;gap:2rem;}
+    .nav-links a{font-weight:600;color:var(--bark);transition:color var(--transition);}
+    .nav-links a:hover{color:var(--terracotta);}
+    .nav-actions{display:flex;align-items:center;gap:1rem;}
+    .search-wrapper{display:flex;align-items:center;background:var(--cream);border-radius:999px;overflow:hidden;border:1px solid var(--cream-dark);}
+    .search-input{width:200px;padding:0.5rem 1rem;border:none;background:transparent;font-family:var(--font-body);font-size:0.9rem;}
+    .search-input::placeholder{color:var(--caramel-light);}
+    .search-input:focus{outline:none;}
+    .search-btn{padding:0.5rem 0.75rem;border:none;background:transparent;cursor:pointer;font-size:1rem;}
+    .cart-icon{position:relative;font-size:1.5rem;padding:0.5rem;transition:transform var(--transition);}
+    .cart-icon:hover{transform:scale(1.1);}
+    .cart-badge{position:absolute;top:0;right:0;background:var(--terracotta);color:var(--white);font-size:0.7rem;font-weight:700;min-width:1.2rem;height:1.2rem;border-radius:999px;display:flex;align-items:center;justify-content:center;}
+    .search-dropdown-wrapper{position:relative;}
+    .search-results{display:none;position:absolute;top:100%;left:0;right:0;margin-top:4px;background:var(--white);border-radius:var(--radius);box-shadow:0 8px 32px var(--shadow-strong);max-height:320px;overflow-y:auto;z-index:50;}
+    .search-results.open{display:block;animation:fadeIn 0.2s ease;}
+    .search-results-item{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.75rem 1rem;border-bottom:1px solid var(--cream);cursor:pointer;transition:background var(--transition);text-align:left;}
+    .search-results-item:hover{background:var(--cream);}
+    .search-results-item .item-name{font-weight:600;color:var(--bark);}
+    .search-results-item .item-meta{font-size:0.85rem;color:var(--caramel);}
+    .search-results-item .item-price{font-weight:700;color:var(--terracotta);}
+    .search-results-empty{padding:1rem;color:var(--caramel);text-align:center;}
+    .search-results-mobile{margin-top:0.5rem;max-height:240px;}
+    .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:none;border:none;cursor:pointer;padding:6px;z-index:101;}
+    .hamburger span{display:block;width:100%;height:3px;background:var(--bark);border-radius:2px;transition:transform var(--transition),opacity var(--transition);}
+    .hamburger.active span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .hamburger.active span:nth-child(2){opacity:0;}
+    .hamburger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+    .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--cream);z-index:99;padding:5rem 1.5rem 2rem;opacity:0;visibility:hidden;transition:opacity var(--transition),visibility var(--transition);}
+    .mobile-menu.open{opacity:1;visibility:visible;}
+    .mobile-nav-links{display:flex;flex-direction:column;gap:1rem;font-size:1.25rem;font-weight:600;}
+    .mobile-search input{width:100%;padding:0.75rem 1rem;border:1px solid var(--cream-dark);border-radius:var(--radius);font-size:1rem;}
+    .hero{position:relative;min-height:85vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--peach-light) 0%,var(--cream) 40%,var(--sage) 100%);opacity:0.95;}
+    .hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,var(--peach) 0%,transparent 50%),radial-gradient(circle at 80% 20%,var(--sage) 0%,transparent 40%);opacity:0.4;}
+    .hero-content{position:relative;z-index:1;max-width:700px;}
+    .hero-title{font-family:var(--font-heading);font-size:clamp(2.5rem,6vw,4rem);color:var(--bark);line-height:1.15;margin-bottom:1rem;animation:fadeInUp 0.8s ease-out;}
+    .hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:var(--caramel);margin-bottom:2rem;animation:fadeInUp 0.8s ease-out 0.2s both;}
+    .cta-btn{display:inline-block;padding:1rem 2rem;background:var(--terracotta);color:var(--white);font-family:var(--font-body);font-weight:700;font-size:1.1rem;border-radius:999px;border:none;cursor:pointer;transition:background var(--transition),transform var(--transition);}
+    .cta-btn:hover{background:var(--terracotta-dark);transform:translateY(-2px);}
+    .hero-paw-decoration{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:2rem;opacity:0.5;animation:bounce 2s ease-in-out infinite;}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-8px);}}
+    .section{padding:5rem 0;}
+    .section-title{font-family:var(--font-heading);font-size:clamp(2rem,4vw,2.75rem);color:var(--bark);text-align:center;margin-bottom:0.5rem;}
+    .section-subtitle{text-align:center;color:var(--caramel);margin-bottom:2.5rem;max-width:560px;margin-left:auto;margin-right:auto;}
+    .pets-section{background:var(--white);}
+    .pet-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+    .pet-card{background:var(--cream);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 20px var(--shadow);transition:transform var(--transition),box-shadow var(--transition);cursor:pointer;}
+    .pet-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px var(--shadow-strong);}
+    .pet-card-image{height:160px;background-size:cover;background-position:center;}
+    .pet-card-image.dogs{background:linear-gradient(135deg,var(--caramel-light) 0%,var(--caramel) 100%);}
+    .pet-card-image.cats{background:linear-gradient(135deg,var(--peach) 0%,var(--terracotta) 100%);}
+    .pet-card-image.birds{background:linear-gradient(135deg,var(--sage) 0%,var(--sage-dark) 100%);}
+    .pet-card-image.fish{background:linear-gradient(135deg,#6b9bb8 0%,#4a7a94 100%);}
+    .pet-card-image.rabbits{background:linear-gradient(135deg,var(--cream-dark) 0%,var(--caramel-light) 100%);}
+    .pet-card-content{padding:1.25rem;}
+    .pet-card-content h3{font-family:var(--font-heading);font-size:1.35rem;color:var(--bark);margin-bottom:0.35rem;}
+    .pet-card-content p{font-size:0.9rem;color:var(--caramel);margin-bottom:0.75rem;}
+    .card-link{font-weight:700;color:var(--terracotta);font-size:0.95rem;transition:color var(--transition);}
+    .card-link:hover{color:var(--terracotta-dark);}
+    .pet-listings-overlay{position:fixed;inset:0;background:rgba(74,55,40,0.5);z-index:250;opacity:0;visibility:hidden;transition:opacity var(--transition),visibility var(--transition);}
+    .pet-listings-overlay.open{opacity:1;visibility:visible;}
+    .pet-listings-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.95);width:95%;max-width:1000px;max-height:90vh;background:var(--white);z-index:251;border-radius:var(--radius-lg);box-shadow:0 20px 60px var(--shadow-strong);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity var(--transition),transform var(--transition),visibility var(--transition);}
+    .pet-listings-modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);}
+    .pet-listings-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--cream);flex-shrink:0;}
+    .pet-listings-title{font-family:var(--font-heading);font-size:1.5rem;color:var(--bark);margin:0;}
+    .pet-listings-close{width:40px;height:40px;border:none;background:var(--cream);border-radius:50%;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--bark);transition:background var(--transition);}
+    .pet-listings-close:hover{background:var(--cream-dark);}
+    .pet-listings-body{overflow-y:auto;padding:1.5rem;flex:1;min-height:0;}
+    .pet-listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem;}
+    .pet-listing-card{background:var(--cream);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 12px var(--shadow);transition:transform var(--transition),box-shadow var(--transition);}
+    .pet-listing-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px var(--shadow-strong);}
+    .pet-listing-image{width:100%;aspect-ratio:1;object-fit:cover;background:var(--cream-dark);}
+    .pet-listing-info{padding:1rem;}
+    .pet-listing-name{font-family:var(--font-heading);font-size:1.1rem;color:var(--bark);margin-bottom:0.25rem;}
+    .pet-listing-breed{font-size:0.85rem;color:var(--caramel);margin-bottom:0.5rem;}
+    .pet-listing-price{font-weight:700;font-size:1.1rem;color:var(--terracotta);margin-bottom:0.75rem;}
+    .pet-listing-btn{display:block;width:100%;padding:0.6rem 1rem;background:var(--terracotta);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--font-body);font-weight:700;font-size:0.9rem;cursor:pointer;transition:background var(--transition);}
+    .pet-listing-btn:hover{background:var(--terracotta-dark);}
+    .pet-food-section{background:var(--cream);}
+    .food-tabs{display:flex;justify-content:center;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+    .tab-btn{padding:0.6rem 1.25rem;border:2px solid var(--cream-dark);background:var(--white);color:var(--bark);font-family:var(--font-body);font-weight:600;border-radius:999px;cursor:pointer;transition:all var(--transition);}
+    .tab-btn:hover,.tab-btn.active{background:var(--terracotta);border-color:var(--terracotta);color:var(--white);}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;animation:fadeIn 0.4s ease;}
+    .food-grid,.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;}
+    .food-card,.brand-card{background:var(--white);padding:1.5rem;border-radius:var(--radius);text-align:center;font-weight:600;color:var(--bark);box-shadow:0 2px 12px var(--shadow);transition:transform var(--transition),box-shadow var(--transition);}
+    .food-card.product-card,.brand-card.product-card{display:flex;flex-direction:column;align-items:center;gap:0.35rem;}
+    .food-card:hover,.brand-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px var(--shadow-strong);}
+    .food-emoji{display:block;font-size:2rem;margin-bottom:0.25rem;}
+    .product-card .product-name{display:block;font-size:0.95rem;font-weight:700;}
+    .product-card .product-price{font-size:1rem;color:var(--terracotta);font-weight:700;}
+    .btn-add-cart{margin-top:0.5rem;padding:0.5rem 1rem;background:var(--terracotta);color:var(--white);border:none;border-radius:999px;font-family:var(--font-body);font-size:0.85rem;font-weight:700;cursor:pointer;transition:background var(--transition),transform var(--transition);}
+    .btn-add-cart:hover{background:var(--terracotta-dark);transform:scale(1.02);}
+    .nutrition-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+    .nutrition-card{background:var(--white);padding:2rem;border-radius:var(--radius-lg);box-shadow:0 4px 20px var(--shadow);border-left:4px solid var(--sage);transition:transform var(--transition);}
+    .nutrition-card:hover{transform:translateX(4px);}
+    .nutrition-card h4{font-family:var(--font-heading);font-size:1.25rem;color:var(--bark);margin-bottom:0.5rem;}
+    .nutrition-card p{color:var(--caramel);font-size:0.95rem;}
+    .accessories-section{background:var(--white);}
+    .accessories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;}
+    .accessory-card{background:var(--cream);padding:2rem 1.5rem;border-radius:var(--radius-lg);text-align:center;transition:transform var(--transition),box-shadow var(--transition);box-shadow:0 2px 12px var(--shadow);}
+    .accessory-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px var(--shadow-strong);}
+    .accessory-icon{font-size:2.5rem;margin-bottom:0.75rem;}
+    .accessory-card h3{font-family:var(--font-heading);font-size:1.2rem;color:var(--bark);margin-bottom:0.35rem;}
+    .accessory-card p{font-size:0.9rem;color:var(--caramel);}
+    .accessory-card .product-price{display:block;font-weight:700;color:var(--terracotta);margin-top:0.25rem;}
+    .accessory-card .btn-add-cart{margin-top:0.75rem;}
+    .care-tips-section{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-dark) 100%);}
+    .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+    .tip-card{background:var(--white);padding:2rem;border-radius:var(--radius-lg);box-shadow:0 4px 20px var(--shadow);transition:transform var(--transition);}
+    .tip-card:hover{transform:translateY(-4px);}
+    .tip-number{font-family:var(--font-heading);font-size:2rem;color:var(--terracotta);opacity:0.7;margin-bottom:0.5rem;}
+    .tip-card h3{font-family:var(--font-heading);font-size:1.25rem;color:var(--bark);margin-bottom:0.5rem;}
+    .tip-card p{color:var(--caramel);font-size:0.95rem;}
+    .adoption-section{background:linear-gradient(135deg,var(--terracotta) 0%,var(--terracotta-dark) 100%);color:var(--white);}
+    .adoption-section .section-title{color:var(--white);text-align:left;}
+    .adoption-content{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+    .adoption-text p{margin-bottom:1.5rem;opacity:0.95;}
+    .cta-outline{background:transparent;border:2px solid var(--white);color:var(--white);}
+    .cta-outline:hover{background:var(--white);color:var(--terracotta);}
+    .adoption-visual{display:flex;justify-content:center;}
+    .adoption-card-preview{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:3rem;border-radius:var(--radius-lg);text-align:center;border:2px solid rgba(255,255,255,0.3);}
+    .preview-emoji{font-size:4rem;display:block;margin-bottom:0.5rem;}
+    .adoption-card-preview p{font-weight:600;font-size:1.1rem;}
+    .footer{background:var(--bark);color:var(--cream);padding:4rem 0 2rem;}
+    .footer .logo{color:var(--peach-light);}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;margin-bottom:3rem;}
+    .footer-brand p{margin-top:0.75rem;opacity:0.9;font-size:0.95rem;}
+    .footer-newsletter h3,.footer-social h3{font-family:var(--font-heading);font-size:1.2rem;margin-bottom:0.5rem;}
+    .footer-newsletter p,.footer-social h3{margin-bottom:1rem;font-size:0.95rem;opacity:0.9;}
+    .newsletter-form{display:flex;gap:0.5rem;max-width:320px;}
+    .newsletter-form input{flex:1;padding:0.75rem 1rem;border:none;border-radius:var(--radius);font-family:var(--font-body);font-size:1rem;}
+    .newsletter-form input:focus{outline:2px solid var(--terracotta);}
+    .newsletter-form button{padding:0.75rem 1.25rem;background:var(--terracotta);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--font-body);font-weight:700;cursor:pointer;transition:background var(--transition);}
+    .newsletter-form button:hover{background:var(--peach);color:var(--bark);}
+    .social-links{display:flex;gap:1rem;}
+    .social-links a{font-size:1.5rem;opacity:0.9;transition:transform var(--transition),opacity var(--transition);}
+    .social-links a:hover{transform:scale(1.15);opacity:1;}
+    .footer-bottom{padding-top:2rem;border-top:1px solid rgba(255,255,255,0.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .footer-bottom p{font-size:0.9rem;opacity:0.8;}
+    .footer-links{display:flex;gap:1.5rem;}
+    .footer-links a{font-size:0.9rem;opacity:0.9;transition:opacity var(--transition);}
+    .footer-links a:hover{opacity:1;color:var(--peach-light);}
+    .cart-drawer-overlay{position:fixed;inset:0;background:rgba(74,55,40,0.4);z-index:200;opacity:0;visibility:hidden;transition:opacity var(--transition),visibility var(--transition);}
+    .cart-drawer-overlay.open{opacity:1;visibility:visible;}
+    .cart-drawer{position:fixed;top:0;right:0;width:100%;max-width:400px;height:100vh;background:var(--white);z-index:201;box-shadow:-4px 0 24px var(--shadow-strong);display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--transition);}
+    .cart-drawer.open{transform:translateX(0);}
+    .cart-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--cream);}
+    .cart-drawer-header h2{font-family:var(--font-heading);font-size:1.35rem;color:var(--bark);}
+    .cart-count{font-weight:400;color:var(--caramel);}
+    .cart-close{width:40px;height:40px;border:none;background:var(--cream);border-radius:50%;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--bark);transition:background var(--transition);}
+    .cart-close:hover{background:var(--cream-dark);}
+    .cart-drawer-body{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+    .cart-items{list-style:none;overflow-y:auto;flex:1;padding:1rem 1.5rem;}
+    .cart-empty{padding:1.5rem;color:var(--caramel);text-align:center;display:none;}
+    .cart-drawer-body.empty .cart-empty{display:block;}
+    .cart-drawer-body.empty .cart-items,.cart-drawer-body.empty .cart-drawer-footer{display:none;}
+    .cart-item{display:flex;align-items:center;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--cream);}
+    .cart-item-info{flex:1;min-width:0;}
+    .cart-item-name{font-weight:700;color:var(--bark);}
+    .cart-item-price{font-size:0.9rem;color:var(--terracotta);}
+    .cart-item-qty{font-size:0.85rem;color:var(--caramel);}
+    .cart-item-remove{padding:0.35rem 0.5rem;border:none;background:var(--cream);color:var(--bark);border-radius:var(--radius);cursor:pointer;font-size:0.85rem;transition:background var(--transition);}
+    .cart-item-remove:hover{background:var(--terracotta);color:var(--white);}
+    .cart-drawer-footer{padding:1.25rem 1.5rem;border-top:1px solid var(--cream);}
+    .cart-total{font-size:1.1rem;margin-bottom:1rem;color:var(--bark);}
+    .cart-checkout{width:100%;text-align:center;}
+    .toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:0.5rem;pointer-events:none;}
+    .toast{padding:0.75rem 1.25rem;background:var(--bark);color:var(--cream);border-radius:var(--radius);font-weight:600;font-size:0.95rem;box-shadow:0 4px 20px var(--shadow-strong);animation:toastIn 0.3s ease;}
+    @keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    [data-animate]{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+    [data-animate].visible{opacity:1;transform:translateY(0);}
+    @media(max-width:768px){.nav-links,.nav-actions{display:none;}.hamburger{display:flex;}.mobile-menu{display:block;}.hero{min-height:75vh;}.pet-cards{grid-template-columns:1fr 1fr;}.adoption-content{grid-template-columns:1fr;text-align:center;}.adoption-section .section-title{text-align:center;}.adoption-text{order:1;}.adoption-visual{order:0;}.footer-grid{grid-template-columns:1fr;text-align:center;}.newsletter-form{margin:0 auto;}.social-links{justify-content:center;}.footer-bottom{flex-direction:column;text-align:center;}}
+    @media(max-width:480px){.pet-cards{grid-template-columns:1fr;}.food-tabs{flex-direction:column;}.tab-btn{width:100%;}}
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo"><span class="logo-icon">🐾</span><span class="logo-text">Paw Haven</span></a>
+      <nav class="nav-links">
+        <a href="#pets">Pets</a><a href="#pet-food">Pet Food</a><a href="#accessories">Accessories</a><a href="#care-tips">Care Tips</a><a href="#adoption">Adopt</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-wrapper search-dropdown-wrapper">
+          <input type="search" placeholder="Search pets & products..." class="search-input" id="search-input" aria-label="Search" autocomplete="off">
+          <button type="button" class="search-btn" aria-label="Search">🔍</button>
+          <div class="search-results" id="search-results" aria-live="polite"></div>
+        </div>
+        <a href="#" class="cart-icon" id="cart-trigger" aria-label="Cart"><span class="cart-badge" id="cart-badge">0</span>🛒</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="mobile-nav-links">
+        <a href="#pets">Pets</a><a href="#pet-food">Pet Food</a><a href="#accessories">Accessories</a><a href="#care-tips">Care Tips</a><a href="#adoption">Adopt</a>
+      </nav>
+      <div class="mobile-search">
+        <input type="search" placeholder="Search..." id="mobile-search-input" aria-label="Search" autocomplete="off">
+        <div class="search-results search-results-mobile" id="mobile-search-results"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Where Every Pet Finds a Home</h1>
+        <p class="hero-subtitle">Discover adorable companions, premium food, and everything your furry friend needs.</p>
+        <a href="#pets" class="cta-btn">Explore Pets</a>
+      </div>
+      <div class="hero-paw-decoration" aria-hidden="true">🐾</div>
+    </section>
+
+    <section class="section pets-section" id="pets">
+      <div class="container">
+        <h2 class="section-title">Meet Our Pets</h2>
+        <p class="section-subtitle">Browse by category and find your perfect companion</p>
+        <div class="pet-cards">
+          <article class="pet-card" data-animate data-pet-category="dogs">
+            <div class="pet-card-image dogs"></div>
+            <div class="pet-card-content">
+              <h3>Dogs</h3>
+              <p>Loyal friends from playful pups to gentle giants</p>
+              <a href="#" class="card-link" data-pet-category="dogs">View Dogs →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate data-pet-category="cats">
+            <div class="pet-card-image cats"></div>
+            <div class="pet-card-content">
+              <h3>Cats</h3>
+              <p>Independent and affectionate feline companions</p>
+              <a href="#" class="card-link" data-pet-category="cats">View Cats →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate data-pet-category="birds">
+            <div class="pet-card-image birds"></div>
+            <div class="pet-card-content">
+              <h3>Birds</h3>
+              <p>Colorful parrots, canaries, and more</p>
+              <a href="#" class="card-link" data-pet-category="birds">View Birds →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate data-pet-category="fish">
+            <div class="pet-card-image fish"></div>
+            <div class="pet-card-content">
+              <h3>Fish</h3>
+              <p>Peaceful aquariums for every space</p>
+              <a href="#" class="card-link" data-pet-category="fish">View Fish →</a>
+            </div>
+          </article>
+          <article class="pet-card" data-animate data-pet-category="rabbits">
+            <div class="pet-card-image rabbits"></div>
+            <div class="pet-card-content">
+              <h3>Rabbits</h3>
+              <p>Soft, social bunnies for the family</p>
+              <a href="#" class="card-link" data-pet-category="rabbits">View Rabbits →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="pet-listings-overlay" id="pet-listings-overlay" aria-hidden="true"></div>
+    <div class="pet-listings-modal" id="pet-listings-modal" role="dialog" aria-labelledby="pet-listings-title" aria-modal="true">
+      <div class="pet-listings-header">
+        <h2 id="pet-listings-title" class="pet-listings-title">Dogs</h2>
+        <button type="button" class="pet-listings-close" id="pet-listings-close" aria-label="Close">×</button>
+      </div>
+      <div class="pet-listings-body">
+        <div class="pet-listings-grid" id="pet-listings-grid"></div>
+      </div>
+    </div>
+
+    <section class="section pet-food-section" id="pet-food">
+      <div class="container">
+        <h2 class="section-title">Pet Food & Nutrition</h2>
+        <p class="section-subtitle">Quality nutrition for every animal, from trusted brands</p>
+        <div class="food-tabs">
+          <button class="tab-btn active" data-tab="by-animal">By Animal</button>
+          <button class="tab-btn" data-tab="brands">Brands</button>
+          <button class="tab-btn" data-tab="nutrition">Nutrition</button>
+        </div>
+        <div class="food-content">
+          <div class="tab-panel active" id="by-animal">
+            <div class="food-grid">
+              <div class="food-card product-card" data-animate data-product-id="dog-food" data-name="Premium Dog Food" data-price="34.99" data-category="food" data-keywords="dog food puppy adult">
+                <span class="food-emoji">🐕</span><span class="product-name">Premium Dog Food</span><span class="product-price">$34.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="cat-food" data-name="Grain-Free Cat Food" data-price="28.99" data-category="food" data-keywords="cat food kitten">
+                <span class="food-emoji">🐈</span><span class="product-name">Grain-Free Cat Food</span><span class="product-price">$28.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="bird-food" data-name="Bird Seed & Pellets" data-price="14.99" data-category="food" data-keywords="bird seed pellets">
+                <span class="food-emoji">🐦</span><span class="product-name">Bird Seed & Pellets</span><span class="product-price">$14.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="fish-food" data-name="Tropical Fish Flakes" data-price="9.99" data-category="food" data-keywords="fish food flakes aquarium">
+                <span class="food-emoji">🐟</span><span class="product-name">Tropical Fish Flakes</span><span class="product-price">$9.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="food-card product-card" data-animate data-product-id="rabbit-food" data-name="Rabbit Pellets" data-price="18.99" data-category="food" data-keywords="rabbit pellets hay">
+                <span class="food-emoji">🐰</span><span class="product-name">Rabbit Pellets</span><span class="product-price">$18.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="brands">
+            <div class="brand-grid">
+              <div class="brand-card product-card" data-animate data-product-id="royal-canin" data-name="Royal Canin Adult" data-price="52.99" data-category="food" data-keywords="royal canin dog cat">
+                <span class="product-name">Royal Canin Adult</span><span class="product-price">$52.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="hills" data-name="Hill's Science Diet" data-price="48.99" data-category="food" data-keywords="hills science diet">
+                <span class="product-name">Hill's Science Diet</span><span class="product-price">$48.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="purina" data-name="Purina Pro Plan" data-price="44.99" data-category="food" data-keywords="purina pro plan">
+                <span class="product-name">Purina Pro Plan</span><span class="product-price">$44.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="blue-buffalo" data-name="Blue Buffalo" data-price="39.99" data-category="food" data-keywords="blue buffalo">
+                <span class="product-name">Blue Buffalo</span><span class="product-price">$39.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+              <div class="brand-card product-card" data-animate data-product-id="orijen" data-name="Orijen Original" data-price="59.99" data-category="food" data-keywords="orijen dog cat">
+                <span class="product-name">Orijen Original</span><span class="product-price">$59.99</span>
+                <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="nutrition">
+            <div class="nutrition-cards">
+              <div class="nutrition-card" data-animate><h4>Protein-Rich</h4><p>High-quality proteins for muscle and energy</p></div>
+              <div class="nutrition-card" data-animate><h4>Grain-Free</h4><p>Options for sensitive stomachs</p></div>
+              <div class="nutrition-card" data-animate><h4>Life Stage</h4><p>Puppy, adult, senior formulas</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section accessories-section" id="accessories">
+      <div class="container">
+        <h2 class="section-title">Accessories & Supplies</h2>
+        <p class="section-subtitle">Everything you need to keep your pet happy and healthy</p>
+        <div class="accessories-grid">
+          <div class="accessory-card product-card" data-animate data-product-id="pet-bed" data-name="Cozy Pet Bed" data-price="42.99" data-category="accessories" data-keywords="bed housing crate cozy">
+            <div class="accessory-icon">🛏️</div><h3>Cozy Pet Bed</h3><p>Cozy beds, crates, and habitats</p><span class="product-price">$42.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="chew-toys" data-name="Chew Toys Set" data-price="16.99" data-category="accessories" data-keywords="toys chew interactive">
+            <div class="accessory-icon">🎾</div><h3>Chew Toys Set</h3><p>Interactive and chew toys</p><span class="product-price">$16.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="collar-leash" data-name="Collar & Leash Set" data-price="24.99" data-category="accessories" data-keywords="collar leash walking">
+            <div class="accessory-icon">🦮</div><h3>Collar & Leash Set</h3><p>Safe, stylish walking gear</p><span class="product-price">$24.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="grooming-kit" data-name="Grooming Kit" data-price="29.99" data-category="accessories" data-keywords="grooming shampoo brush nail">
+            <div class="accessory-icon">🧴</div><h3>Grooming Kit</h3><p>Shampoos, brushes, nail clippers</p><span class="product-price">$29.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+          <div class="accessory-card product-card" data-animate data-product-id="bowl-set" data-name="Stainless Bowl Set" data-price="19.99" data-category="accessories" data-keywords="bowls feeder food water">
+            <div class="accessory-icon">🥣</div><h3>Stainless Bowl Set</h3><p>Food and water solutions</p><span class="product-price">$19.99</span>
+            <button type="button" class="btn-add-cart" data-add-to-cart>Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section care-tips-section" id="care-tips">
+      <div class="container">
+        <h2 class="section-title">Pet Care Tips</h2>
+        <p class="section-subtitle">Expert advice to keep your pets thriving</p>
+        <div class="tips-grid">
+          <article class="tip-card" data-animate><div class="tip-number">01</div><h3>Regular Vet Visits</h3><p>Annual check-ups and vaccinations are essential for a long, healthy life.</p></article>
+          <article class="tip-card" data-animate><div class="tip-number">02</div><h3>Balanced Diet</h3><p>Feed age-appropriate, portion-controlled meals with fresh water always available.</p></article>
+          <article class="tip-card" data-animate><div class="tip-number">03</div><h3>Exercise & Play</h3><p>Daily activity keeps pets physically fit and mentally stimulated.</p></article>
+          <article class="tip-card" data-animate><div class="tip-number">04</div><h3>Grooming & Hygiene</h3><p>Regular brushing, nail trims, and dental care prevent health issues.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section adoption-section" id="adoption">
+      <div class="container">
+        <div class="adoption-content">
+          <div class="adoption-text" data-animate>
+            <h2 class="section-title">Find Your Forever Friend</h2>
+            <p>Thousands of pets are waiting for a loving home. Browse adoptable animals near you and give a second chance to a deserving companion.</p>
+            <a href="#" class="cta-btn cta-outline">Browse Adoptable Pets</a>
+          </div>
+          <div class="adoption-visual" data-animate>
+            <div class="adoption-card-preview"><span class="preview-emoji">🐕</span><p>Ready to adopt?</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo"><span class="logo-icon">🐾</span><span class="logo-text">Paw Haven</span></a>
+          <p>Your trusted destination for pets, supplies, and care.</p>
+        </div>
+        <div class="footer-newsletter">
+          <h3>Stay Updated</h3>
+          <p>Get tips, offers, and pet stories in your inbox.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">📘</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="Twitter">🐦</a><a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Paw Haven. All rights reserved.</p>
+        <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-drawer-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-drawer-header">
+      <h2>Your Cart <span class="cart-count" id="cart-drawer-count">0</span> items</h2>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-drawer-body">
+      <ul class="cart-items" id="cart-items"></ul>
+      <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+      <div class="cart-drawer-footer" id="cart-footer">
+        <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+        <button type="button" class="cta-btn cart-checkout" id="cart-checkout">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+(function(){
+'use strict';
+var CART_KEY='pawhaven_cart';
+var navbar=document.getElementById('navbar');
+var hamburger=document.getElementById('hamburger');
+var mobileMenu=document.getElementById('mobile-menu');
+var mobileLinks=document.querySelectorAll('.mobile-nav-links a');
+var tabBtns=document.querySelectorAll('.tab-btn');
+var tabPanels=document.querySelectorAll('.tab-panel');
+var newsletterForm=document.getElementById('newsletter-form');
+var animatedElements=document.querySelectorAll('[data-animate]');
+var searchInput=document.getElementById('search-input');
+var searchResults=document.getElementById('search-results');
+var mobileSearchInput=document.getElementById('mobile-search-input');
+var mobileSearchResults=document.getElementById('mobile-search-results');
+var cartTrigger=document.getElementById('cart-trigger');
+var cartBadge=document.getElementById('cart-badge');
+var cartOverlay=document.getElementById('cart-overlay');
+var cartDrawer=document.getElementById('cart-drawer');
+var cartClose=document.getElementById('cart-close');
+var cartItemsList=document.getElementById('cart-items');
+var cartDrawerCount=document.getElementById('cart-drawer-count');
+var cartTotalEl=document.getElementById('cart-total');
+var cartCheckout=document.getElementById('cart-checkout');
+var toastContainer=document.getElementById('toast-container');
+var petCategories=[{name:'Dogs',keywords:'dog dogs puppy',section:'pets',id:'dogs'},{name:'Cats',keywords:'cat cats kitten',section:'pets',id:'cats'},{name:'Birds',keywords:'bird birds parrot',section:'pets',id:'birds'},{name:'Fish',keywords:'fish aquarium',section:'pets',id:'fish'},{name:'Rabbits',keywords:'rabbit rabbits bunny',section:'pets',id:'rabbits'}];
+var PETS_DATA={
+dogs:[{id:'dog-1',name:'Max',breed:'Golden Retriever',price:299,image:'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=400&fit=crop'},{id:'dog-2',name:'Luna',breed:'German Shepherd',price:349,image:'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop'},{id:'dog-3',name:'Buddy',breed:'Labrador',price:279,image:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=400&fit=crop'},{id:'dog-4',name:'Charlie',breed:'Beagle',price:249,image:'https://images.unsplash.com/photo-1534361960057-19889db9621e?w=400&h=400&fit=crop'},{id:'dog-5',name:'Cooper',breed:'Husky',price:329,image:'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop'},{id:'dog-6',name:'Daisy',breed:'Corgi',price:399,image:'https://images.unsplash.com/photo-1612536057832-2ff7ead58194?w=400&h=400&fit=crop'}],
+cats:[{id:'cat-1',name:'Whiskers',breed:'Persian',price:199,image:'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&h=400&fit=crop'},{id:'cat-2',name:'Shadow',breed:'British Shorthair',price:249,image:'https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=400&h=400&fit=crop'},{id:'cat-3',name:'Milo',breed:'Maine Coon',price:349,image:'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=400&h=400&fit=crop'},{id:'cat-4',name:'Bella',breed:'Siamese',price:279,image:'https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=400&h=400&fit=crop'},{id:'cat-5',name:'Oliver',breed:'Tabby',price:149,image:'https://images.unsplash.com/photo-1511044568932-338cba0ad803?w=400&h=400&fit=crop'},{id:'cat-6',name:'Nala',breed:'Ragdoll',price:399,image:'https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=400&fit=crop'}],
+birds:[{id:'bird-1',name:'Sunny',breed:'Budgerigar',price:49,image:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=400&h=400&fit=crop'},{id:'bird-2',name:'Rio',breed:'Parakeet',price:59,image:'https://images.unsplash.com/photo-1548767797-d8c244163471?w=400&h=400&fit=crop'},{id:'bird-3',name:'Kiwi',breed:'Cockatiel',price:129,image:'https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=400&h=400&fit=crop'},{id:'bird-4',name:'Coco',breed:'African Grey',price:899,image:'https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=400&h=400&fit=crop'},{id:'bird-5',name:'Blue',breed:'Macaw',price:1299,image:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=400&h=400&fit=crop'}],
+fish:[{id:'fish-1',name:'Goldie',breed:'Goldfish',price:12,image:'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=400&h=400&fit=crop'},{id:'fish-2',name:'Neon',breed:'Neon Tetra',price:4,image:'https://images.unsplash.com/photo-1524704654690-b56c05c58d00?w=400&h=400&fit=crop'},{id:'fish-3',name:'Bubbles',breed:'Betta',price:15,image:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=400&fit=crop'},{id:'fish-4',name:'Angel',breed:'Angelfish',price:22,image:'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=400&h=400&fit=crop'},{id:'fish-5',name:'Coral',breed:'Clownfish',price:35,image:'https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=400&h=400&fit=crop'}],
+rabbits:[{id:'rabbit-1',name:'Thumper',breed:'Holland Lop',price:79,image:'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=400&fit=crop'},{id:'rabbit-2',name:'Snowball',breed:'Mini Rex',price:69,image:'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=400&h=400&fit=crop'},{id:'rabbit-3',name:'Cinnamon',breed:'Lionhead',price:89,image:'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=400&fit=crop'},{id:'rabbit-4',name:'Pepper',breed:'Netherland Dwarf',price:99,image:'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=400&h=400&fit=crop'}]
+};
+var categoryTitles={dogs:'Dogs',cats:'Cats',birds:'Birds',fish:'Fish',rabbits:'Rabbits'};
+var petListingsOverlay=document.getElementById('pet-listings-overlay');
+var petListingsModal=document.getElementById('pet-listings-modal');
+var petListingsTitle=document.getElementById('pet-listings-title');
+var petListingsGrid=document.getElementById('pet-listings-grid');
+var petListingsClose=document.getElementById('pet-listings-close');
+function getProductsForSearch(){var cards=document.querySelectorAll('.product-card[data-product-id]');return Array.from(cards).map(function(el){return{id:el.getAttribute('data-product-id'),name:el.getAttribute('data-name')||'',price:parseFloat(el.getAttribute('data-price'))||0,category:el.getAttribute('data-category')||'',keywords:(el.getAttribute('data-keywords')||'').toLowerCase()};});}
+function search(query){var q=(query||'').trim().toLowerCase();if(!q)return{products:[],pets:[]};var products=getProductsForSearch();var matchedProducts=products.filter(function(p){return p.name.toLowerCase().includes(q)||p.keywords.includes(q);});var matchedPets=petCategories.filter(function(pet){return pet.name.toLowerCase().includes(q)||pet.keywords.includes(q);});return{products:matchedProducts,pets:matchedPets};}
+function escapeHtml(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function debounce(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms);};}
+function renderSearchResults(resultsEl,data,query){if(!query||query.length<2){resultsEl.innerHTML='';resultsEl.classList.remove('open');return;}var products=data.products,pets=data.pets;if(products.length===0&&pets.length===0){resultsEl.innerHTML='<div class="search-results-empty">No results for "'+query+'"</div>';}else{var html='';pets.forEach(function(pet){html+='<a href="#pets" class="search-results-item" data-section="pets"><span><span class="item-name">'+escapeHtml(pet.name)+'</span><span class="item-meta">Category</span></span></a>';});products.forEach(function(p){html+='<div class="search-results-item" data-product-id="'+escapeHtml(p.id)+'" role="button" tabindex="0"><span><span class="item-name">'+escapeHtml(p.name)+'</span><span class="item-meta">'+(p.category==='food'?'Pet Food':'Accessories')+'</span></span><span class="item-price">$'+p.price.toFixed(2)+'</span></div>';});resultsEl.innerHTML=html;resultsEl.querySelectorAll('.search-results-item').forEach(function(item){item.addEventListener('click',function(){var section=item.getAttribute('data-section');var productId=item.getAttribute('data-product-id');if(section){if(searchInput)searchInput.value='';if(mobileSearchInput)mobileSearchInput.value='';closeSearchResults();return;}if(productId){var prods=getProductsForSearch();var px=prods.find(function(x){return x.id===productId;});if(px)addToCart(px.id,px.name,px.price);if(searchInput)searchInput.value='';if(mobileSearchInput)mobileSearchInput.value='';closeSearchResults();}});});}resultsEl.classList.add('open');}
+function closeSearchResults(){if(searchResults)searchResults.classList.remove('open');if(mobileSearchResults)mobileSearchResults.classList.remove('open');}
+if(searchInput){searchInput.addEventListener('input',debounce(function(){renderSearchResults(searchResults,search(searchInput.value),searchInput.value);},200));searchInput.addEventListener('focus',function(){if(searchInput.value.trim().length>=2)renderSearchResults(searchResults,search(searchInput.value),searchInput.value);});}
+if(mobileSearchInput){mobileSearchInput.addEventListener('input',debounce(function(){renderSearchResults(mobileSearchResults,search(mobileSearchInput.value),mobileSearchInput.value);},200));}
+document.addEventListener('click',function(e){if(searchResults&&!searchResults.contains(e.target)&&searchInput&&!searchInput.contains(e.target))closeSearchResults();});
+function openPetListings(category){var list=PETS_DATA[category],title=categoryTitles[category];if(!list||!title)return;if(petListingsTitle)petListingsTitle.textContent=title;if(petListingsGrid){petListingsGrid.innerHTML=list.map(function(pet){return'<article class="pet-listing-card"><img class="pet-listing-image" src="'+escapeHtml(pet.image)+'" alt="'+escapeHtml(pet.name+' - '+pet.breed)+'" loading="lazy"><div class="pet-listing-info"><h3 class="pet-listing-name">'+escapeHtml(pet.name)+'</h3><p class="pet-listing-breed">'+escapeHtml(pet.breed)+'</p><p class="pet-listing-price">$'+Number(pet.price).toFixed(2)+'</p><button type="button" class="pet-listing-btn" data-inquire-pet="'+escapeHtml(pet.id)+'" data-pet-name="'+escapeHtml(pet.name)+'" data-pet-price="'+pet.price+'">Inquire to Adopt</button></div></article>';}).join('');}if(petListingsOverlay)petListingsOverlay.classList.add('open');if(petListingsModal)petListingsModal.classList.add('open');document.body.style.overflow='hidden';}
+function closePetListings(){if(petListingsOverlay)petListingsOverlay.classList.remove('open');if(petListingsModal)petListingsModal.classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('click',function(e){var card=e.target.closest('.pet-card[data-pet-category]');var link=e.target.closest('.card-link[data-pet-category]');if(card){e.preventDefault();openPetListings(card.getAttribute('data-pet-category'));}else if(link){e.preventDefault();openPetListings(link.getAttribute('data-pet-category'));}});
+if(petListingsClose)petListingsClose.addEventListener('click',closePetListings);if(petListingsOverlay)petListingsOverlay.addEventListener('click',closePetListings);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&petListingsModal&&petListingsModal.classList.contains('open'))closePetListings();});
+document.addEventListener('click',function(e){var btn=e.target.closest('[data-inquire-pet]');if(!btn)return;e.preventDefault();showToast('Inquiry sent for '+btn.getAttribute('data-pet-name')+' ($'+Number(btn.getAttribute('data-pet-price')).toFixed(2)+')');});
+function getCart(){try{var raw=localStorage.getItem(CART_KEY);return raw?JSON.parse(raw):[];}catch(_){return[];}}
+function saveCart(items){localStorage.setItem(CART_KEY,JSON.stringify(items));updateCartUI();}
+function addToCart(productId,name,price){var cart=getCart();var existing=cart.find(function(i){return i.id===productId;});if(existing)existing.qty+=1;else cart.push({id:productId,name:name,price:price,qty:1});saveCart(cart);showToast('Added to cart');}
+function removeFromCart(productId){saveCart(getCart().filter(function(i){return i.id!==productId;}));showToast('Removed from cart');}
+function updateCartUI(){var cart=getCart();var totalQty=cart.reduce(function(s,i){return s+i.qty;},0);var total=cart.reduce(function(s,i){return s+i.price*i.qty;},0);if(cartBadge)cartBadge.textContent=totalQty;if(cartDrawerCount)cartDrawerCount.textContent=totalQty;if(cartTotalEl)cartTotalEl.textContent='$'+total.toFixed(2);var body=cartDrawer?cartDrawer.querySelector('.cart-drawer-body'):null;if(body)body.classList.toggle('empty',cart.length===0);if(cartItemsList){cartItemsList.innerHTML='';cart.forEach(function(item){var li=document.createElement('li');li.className='cart-item';li.innerHTML='<div class="cart-item-info"><span class="cart-item-name">'+escapeHtml(item.name)+'</span><span class="cart-item-price">$'+item.price.toFixed(2)+'</span><span class="cart-item-qty">Qty: '+item.qty+'</span></div><button type="button" class="cart-item-remove" data-remove-id="'+escapeHtml(item.id)+'">Remove</button>';cartItemsList.appendChild(li);});}}
+if(cartItemsList){cartItemsList.addEventListener('click',function(e){var btn=e.target.closest('[data-remove-id]');if(btn)removeFromCart(btn.getAttribute('data-remove-id'));});}
+if(cartTrigger){cartTrigger.addEventListener('click',function(e){e.preventDefault();if(cartDrawer)cartDrawer.classList.add('open');if(cartOverlay)cartOverlay.classList.add('open');});}
+if(cartClose){cartClose.addEventListener('click',function(){if(cartDrawer)cartDrawer.classList.remove('open');if(cartOverlay)cartOverlay.classList.remove('open');});}
+if(cartOverlay){cartOverlay.addEventListener('click',function(){if(cartDrawer)cartDrawer.classList.remove('open');cartOverlay.classList.remove('open');});}
+if(cartCheckout){cartCheckout.addEventListener('click',function(){if(getCart().length===0)return;showToast('Checkout is for demo only. Cart cleared.');saveCart([]);if(cartDrawer)cartDrawer.classList.remove('open');if(cartOverlay)cartOverlay.classList.remove('open');});}
+document.addEventListener('click',function(e){var btn=e.target.closest('[data-add-to-cart]');if(!btn)return;var card=btn.closest('.product-card');if(!card)return;var id=card.getAttribute('data-product-id'),name=card.getAttribute('data-name'),price=parseFloat(card.getAttribute('data-price'));if(id&&name&&!isNaN(price))addToCart(id,name,price);});
+function showToast(message){if(!toastContainer)return;var toast=document.createElement('div');toast.className='toast';toast.textContent=message;toastContainer.appendChild(toast);setTimeout(function(){toast.remove();},2500);}
+updateCartUI();
+function updateNavbar(){if(window.scrollY>50)navbar.classList.add('scrolled');else navbar.classList.remove('scrolled');}
+window.addEventListener('scroll',updateNavbar);updateNavbar();
+function openMenu(){mobileMenu.classList.add('open');hamburger.classList.add('active');hamburger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+function closeMenu(){mobileMenu.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+hamburger.addEventListener('click',function(){if(mobileMenu.classList.contains('open'))closeMenu();else openMenu();});
+mobileLinks.forEach(function(link){link.addEventListener('click',closeMenu);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mobileMenu.classList.contains('open'))closeMenu();});
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){anchor.addEventListener('click',function(e){var href=this.getAttribute('href');if(href==='#')return;var target=document.querySelector(href);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}});});
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)entry.target.classList.add('visible');});},{rootMargin:'0px 0px -60px 0px',threshold:0.1});animatedElements.forEach(function(el){observer.observe(el);});
+tabBtns.forEach(function(btn){btn.addEventListener('click',function(){var tabId=this.getAttribute('data-tab');tabBtns.forEach(function(b){b.classList.remove('active');});this.classList.add('active');tabPanels.forEach(function(panel){panel.classList.remove('active');if(panel.id===tabId)panel.classList.add('active');});});});
+if(newsletterForm){newsletterForm.addEventListener('submit',function(e){e.preventDefault();var input=this.querySelector('input[type="email"]');var email=input&&input.value.trim();if(!email)return;var btn=this.querySelector('button[type="submit"]');var orig=btn.textContent;btn.textContent='Subscribed!';btn.disabled=true;input.value='';showToast('Thanks for subscribing!');setTimeout(function(){btn.textContent=orig;btn.disabled=false;},3000);});}
+})();
+  </script>
+</body>
+</html>
